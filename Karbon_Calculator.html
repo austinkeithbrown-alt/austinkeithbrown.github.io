@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost of Current Operations and Potential Karbon ROI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font globally */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style number inputs */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* Custom focus ring */
+        input:focus, button:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); /* blue-500 focus ring */
+        }
+        /* Result highlighting */
+        .highlight-positive { color: #16a34a; /* green-600 */ }
+        .highlight-negative { color: #dc2626; /* red-600 */ }
+        .savings-label { font-size: 0.875rem; /* text-sm */ }
+        .savings-value { font-semibold; float: right; }
+        /* Explanation text style */
+        .explanation-text {
+            font-size: 0.75rem; /* text-xs */
+            color: #6b7280; /* gray-500 */
+            margin-left: 0.25rem; /* ml-1 */
+        }
+         /* Added style for source link */
+        .source-link a {
+            color: #3b82f6; /* blue-500 */
+            text-decoration: underline;
+        }
+        .source-link a:hover {
+            color: #2563eb; /* blue-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+    <div class="max-w-4xl mx-auto bg-white p-6 md:p-8 rounded-lg shadow-md">
+        <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-6">Cost of Current Operations and Potential Karbon ROI</h1>
+        <p class="text-center text-gray-600 mb-8">Estimate the annual financial impact of inefficiencies and the potential ROI from implementing Karbon. Adjust inputs below.</p>
+
+        <form id="costCalculatorForm" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 mb-8">
+             <div>
+                <h2 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">1. Firm & Efficiency Inputs</h2>
+                <div class="mb-4">
+                    <label for="numEmployees" class="block text-sm font-medium text-gray-700 mb-1">Number of Employees / Potential Users</label>
+                    <input type="number" id="numEmployees" value="20" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label for="hoursLost" class="block text-sm font-medium text-gray-700 mb-1">Avg. Hours Lost per Week per Employee (Inefficiency)</label>
+                    <input type="number" id="hoursLost" value="6" min="0" step="0.1" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label for="billingRate" class="block text-sm font-medium text-gray-700 mb-1">Avg. Hourly Billing Rate ($)</label>
+                    <input type="number" id="billingRate" value="120" min="0" step="1" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                 <div class="mb-4">
+                    <label for="writeOffs" class="block text-sm font-medium text-gray-700 mb-1">Estimated Annual Unpaid Invoices / Write-offs ($)</label>
+                    <input type="number" id="writeOffs" value="30000" min="0" step="100" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+            </div>
+
+            <div>
+                 <h2 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">2. Other Costs & Investment</h2>
+                 <div class="mb-4">
+                    <label for="errorsPerYear" class="block text-sm font-medium text-gray-700 mb-1">Number of Errors per Year <span class="explanation-text">(Invoice, work, mgmt)</span></label>
+                    <input type="number" id="errorsPerYear" value="15" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label for="costPerError" class="block text-sm font-medium text-gray-700 mb-1">Average Cost per Error ($)</label>
+                    <input type="number" id="costPerError" value="500" min="0" step="10" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                 <div class="mb-4">
+                    <label for="clientsLost" class="block text-sm font-medium text-gray-700 mb-1">Clients Lost per Year</label>
+                    <input type="number" id="clientsLost" value="5" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label for="revenuePerClient" class="block text-sm font-medium text-gray-700 mb-1">Avg. Annual Revenue per Client ($)</label>
+                    <input type="number" id="revenuePerClient" value="10000" min="0" step="100" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                 <div class="mb-4">
+                    <label for="employeesLost" class="block text-sm font-medium text-gray-700 mb-1">Employees Lost per Year</label>
+                    <input type="number" id="employeesLost" value="2" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-4">
+                    <label for="costPerEmployee" class="block text-sm font-medium text-gray-700 mb-1">Avg. Cost to Replace Employee ($)</label>
+                    <input type="number" id="costPerEmployee" value="15000" min="0" step="100" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                 <div class="mb-4">
+                    <label for="karbonPrice" class="block text-sm font-medium text-gray-700 mb-1">Est. Karbon Price per User per Month ($)</label>
+                    <input type="number" id="karbonPrice" value="89" min="0" step="1" class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                     <p class="text-xs text-gray-500 mt-1">e.g., Business plan paid annually. Check current pricing.</p>
+                </div>
+            </div>
+        </form>
+
+        <div class="text-center mb-8">
+            <button id="calculateButton" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow transition duration-150 ease-in-out text-lg">
+                Calculate Costs & Potential ROI
+            </button>
+        </div>
+
+        <div id="resultsContainer" class="hidden space-y-8">
+
+            <div id="resultsSection" class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                 <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center">Estimated Annual Cost of Current Operations</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 mb-6">
+                    <div class="p-3 bg-white rounded shadow"><strong>Wasted Time Cost:</strong> <span id="wastedTimeCostResult" class="font-semibold float-right"></span></div>
+                    <div class="p-3 bg-white rounded shadow"><strong>Lost Revenue Cost (Calc.):</strong><span class="explanation-text">(turned down work, scope creep)</span> <span id="lostRevenueCostResult" class="font-semibold float-right"></span></div>
+                    <div class="p-3 bg-white rounded shadow"><strong>Write-offs Cost:</strong> <span id="writeOffsCostResult" class="font-semibold float-right"></span></div>
+                    <div class="p-3 bg-white rounded shadow"><strong>Error Cost:</strong> <span id="errorCostResult" class="font-semibold float-right"></span></div>
+                    <div class="p-3 bg-white rounded shadow"><strong>Client Loss Cost:</strong> <span id="clientLossCostResult" class="font-semibold float-right"></span></div>
+                    <div class="p-3 bg-white rounded shadow"><strong>Employee Turnover Cost:</strong> <span id="turnoverCostResult" class="font-semibold float-right"></span></div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-200 text-center space-y-2">
+                    <div>
+                        <p class="text-lg font-bold text-red-600">Total Estimated Cost of Current Operations:</p>
+                        <p id="totalCostResult" class="text-3xl font-extrabold text-red-600"></p>
+                    </div>
+                    <div class="text-sm text-gray-600 pt-2">
+                        <p class="font-semibold">Comparison:</p>
+                        <p>Potential Cost in Optimized Scenario (~2 hrs/wk lost): <span id="totalCostOptimized" class="font-bold"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="roiCalculatorSection" class="bg-green-50 p-6 rounded-lg shadow-inner">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center">Potential Karbon ROI Estimate (Year 1)</h2>
+
+                <h3 class="text-lg font-medium text-gray-700 mb-3 text-center">Estimated Annual Savings & Benefits Breakdown:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-gray-700 mb-6 px-4">
+                    <div class="p-2 border-b border-green-200"><span class="savings-label">From Reduced Wasted Time:</span> <span id="savingsWastedTime" class="savings-value highlight-positive"></span></div>
+                    <div class="p-2 border-b border-green-200"><span class="savings-label">From Error Reduction (Est. 50%):</span> <span id="savingsErrors" class="savings-value highlight-positive"></span></div>
+                    <div class="p-2 border-b border-green-200"><span class="savings-label">From Client Retention (Est. 25%):</span> <span id="savingsClientLoss" class="savings-value highlight-positive"></span></div>
+                    <div class="p-2 border-b border-green-200"><span class="savings-label">From Employee Retention (Est. 25%):</span> <span id="savingsTurnover" class="savings-value highlight-positive"></span></div>
+                    <div class="p-2 border-b border-green-200"><span class="savings-label">From Write-off Reduction (Est. 10%):</span> <span id="savingsRevenue" class="savings-value highlight-positive"></span></div>
+                    <div class="p-2 border-b border-green-200"><span class="savings-label">Additional Estimated Benefit (Calc.):</span><span class="explanation-text">(reduce lost rev)</span> <span id="additionalBenefit" class="savings-value highlight-positive"></span></div>
+
+                     <div class="p-2 md:col-span-2 text-right font-bold mt-2">Total Potential Savings & Benefits: <span id="totalPotentialSavings" class="savings-value highlight-positive"></span></div>
+                </div>
+
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 mb-6 mt-4">
+                     <div class="p-3 bg-white rounded shadow text-center"><strong>Total Potential Annual Savings & Benefits:</strong> <span id="totalPotentialSavings_summary" class="font-semibold block text-xl highlight-positive"></span></div>
+                     <div class="p-3 bg-white rounded shadow text-center"><strong>Estimated Annual Karbon Cost:</strong> <span id="annualKarbonCostResult" class="font-semibold block text-xl"></span></div>
+                </div>
+
+                 <div class="mt-6 pt-4 border-t border-green-200 text-center space-y-4">
+                     <div>
+                        <p class="text-lg font-bold text-gray-800">Net Annual Value (Savings & Benefits - Cost):</p>
+                        <p id="netAnnualSavingsResult" class="text-2xl font-extrabold highlight-positive"></p>
+                    </div>
+                    <div class="pt-2">
+                        <p class="text-lg font-bold text-gray-800">Potential Add'l Revenue <span class="explanation-text">(Half of Saved Time Redirected to Rev Gen)</span>:</p>
+                        <p id="additionalRevenuePotential" class="text-2xl font-extrabold highlight-positive"></p>
+                    </div>
+                     <div class="pt-2">
+                        <p class="text-lg font-bold text-gray-800">Estimated ROI Multiple (Savings & Benefits / Cost):</p>
+                        <p id="simpleRoiResult" class="text-2xl font-extrabold highlight-positive"></p>
+                     </div>
+                 </div>
+                 <p class="text-xs text-gray-500 mt-4 text-center">Savings & Benefit estimates based on potential percentage improvements and efficiency gains. Add'l Revenue estimates value if 50% of time saved is redirected to billable work. Actual results depend on implementation.</p>
+            </div>
+
+             <div id="contextSection" class="mt-4 pt-4 border-t border-gray-300 text-gray-600 text-sm">
+                 <h3 class="text-lg font-semibold text-gray-700 mb-3">Interpreting the Results</h3>
+                 <p class="mb-2">The calculator estimates the cost of your current operations (with Lost Revenue Cost now calculated based on employee count), potential savings & benefits from efficiency gains, and potential additional revenue if *half* the saved time is converted to billable work. The ROI Multiple compares the total estimated savings & benefits to the Karbon software cost.</p>
+                 <p class="mb-2">The largest savings component typically comes from reducing wasted time, aligning with Karbon users often reporting ~17 hours saved per employee weekly. The 'Additional Estimated Benefit' calculation has been adjusted. Redirecting saved time to revenue-generating activities further enhances the financial impact.</p>
+                 <p class="mb-2">This provides a financial framework for evaluating an investment in Karbon, understanding that actual outcomes depend on your firm's specific implementation and adoption efforts.</p>
+                 <p class="mt-3 source-link">
+                    Efficiency insights informed by sources like: <a href="https://www.gartner.com/en/newsroom/press-releases/2024-02-21-gartner-survey-shows-that-a-third-of-accountants-make-several-error-per-weeo-due-to-capacity-constraints" target="_blank" rel="noopener noreferrer">Gartner Survey on Accountant Errors & Capacity</a>.
+                 </p>
+            </div>
+        </div> </div> <script>
+        // --- Get references to form elements ---
+        const numEmployeesInput = document.getElementById('numEmployees');
+        const hoursLostInput = document.getElementById('hoursLost');
+        const billingRateInput = document.getElementById('billingRate');
+        // const lostRevenueInput = document.getElementById('lostRevenue'); // REMOVED INPUT
+        const writeOffsInput = document.getElementById('writeOffs');
+        const errorsPerYearInput = document.getElementById('errorsPerYear');
+        const costPerErrorInput = document.getElementById('costPerError');
+        const clientsLostInput = document.getElementById('clientsLost');
+        const revenuePerClientInput = document.getElementById('revenuePerClient');
+        const employeesLostInput = document.getElementById('employeesLost');
+        const costPerEmployeeInput = document.getElementById('costPerEmployee');
+        const karbonPriceInput = document.getElementById('karbonPrice');
+
+        // --- Get references to result display elements ---
+        const resultsContainer = document.getElementById('resultsContainer');
+        // Cost of Inaction Results
+        const wastedTimeCostResult = document.getElementById('wastedTimeCostResult');
+        const lostRevenueCostResult = document.getElementById('lostRevenueCostResult'); // Display element remains
+        const writeOffsCostResult = document.getElementById('writeOffsCostResult');
+        const errorCostResult = document.getElementById('errorCostResult');
+        const clientLossCostResult = document.getElementById('clientLossCostResult');
+        const turnoverCostResult = document.getElementById('turnoverCostResult');
+        const totalCostResult = document.getElementById('totalCostResult');
+        const totalCostOptimized = document.getElementById('totalCostOptimized');
+        // ROI Results - Detailed Savings
+        const savingsWastedTime = document.getElementById('savingsWastedTime');
+        const savingsErrors = document.getElementById('savingsErrors');
+        const savingsClientLoss = document.getElementById('savingsClientLoss');
+        const savingsTurnover = document.getElementById('savingsTurnover');
+        const savingsRevenue = document.getElementById('savingsRevenue'); // Represents write-off savings now
+        const additionalBenefit = document.getElementById('additionalBenefit');
+        const totalPotentialSavings = document.getElementById('totalPotentialSavings');
+        const totalPotentialSavings_summary = document.getElementById('totalPotentialSavings_summary');
+        // ROI Results - Summary
+        const annualKarbonCostResult = document.getElementById('annualKarbonCostResult');
+        const netAnnualSavingsResult = document.getElementById('netAnnualSavingsResult');
+        const simpleRoiResult = document.getElementById('simpleRoiResult');
+        const additionalRevenuePotential = document.getElementById('additionalRevenuePotential');
+        // Context Section
+        const contextSection = document.getElementById('contextSection');
+
+        // Get reference to calculate button
+        const calculateButton = document.getElementById('calculateButton');
+
+        // --- Constants ---
+        const OPTIMIZED_HOURS_LOST = 2;
+        const ERROR_REDUCTION_PERCENT = 0.50;
+        const CLIENT_LOSS_REDUCTION_PERCENT = 0.25;
+        const TURNOVER_REDUCTION_PERCENT = 0.25;
+        const REVENUE_REDUCTION_PERCENT = 0.10; // Applied only to Write-offs now
+        const LOST_REVENUE_FACTOR_PER_EMPLOYEE = 2000; // For calculating Lost Revenue Cost
+        const ADDITIONAL_BENEFIT_FACTOR = 0.5; // Factor for Add'l Benefit (0.5 * $2k/emp)
+        const ADDITIONAL_BENEFIT_BASE = 2000; // Base for Add'l Benefit calculation
+        const WEEKS_PER_YEAR = 52;
+        const REDIRECTED_TIME_FACTOR = 0.5;
+
+
+        // --- Helper Functions ---
+        function formatCurrency(value) {
+            if (!isFinite(value)) return '$0';
+            return value.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        // UPDATED: Format as multiple (e.g., 3.5x)
+        function formatMultiple(value) {
+             if (!isFinite(value) || value < 0) return '0.0x'; // Handle non-finite or negative values
+             // Format to one decimal place and append 'x'
+             return value.toLocaleString('en-US', { style: 'decimal', minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'x';
+        }
+
+        // --- Calculation Logic ---
+        function calculateSingleTotalCost(hoursLostValue) {
+             const numEmployees = Math.max(0, parseFloat(numEmployeesInput.value) || 0);
+             const billingRate = Math.max(0, parseFloat(billingRateInput.value) || 0);
+             const writeOffs = Math.max(0, parseFloat(writeOffsInput.value) || 0);
+             const errorsPerYear = Math.max(0, parseFloat(errorsPerYearInput.value) || 0);
+             const costPerError = Math.max(0, parseFloat(costPerErrorInput.value) || 0);
+             const clientsLost = Math.max(0, parseFloat(clientsLostInput.value) || 0);
+             const revenuePerClient = Math.max(0, parseFloat(revenuePerClientInput.value) || 0);
+             const employeesLost = Math.max(0, parseFloat(employeesLostInput.value) || 0);
+             const costPerEmployee = Math.max(0, parseFloat(costPerEmployeeInput.value) || 0);
+
+             const wastedTimeCost = numEmployees * Math.max(0, hoursLostValue) * billingRate * WEEKS_PER_YEAR;
+             const errorCost = errorsPerYear * costPerError;
+             const clientLossCost = clientsLost * revenuePerClient;
+             const turnoverCost = employeesLost * costPerEmployee;
+             const lostRevenueCost = numEmployees * LOST_REVENUE_FACTOR_PER_EMPLOYEE;
+             const writeOffsCost = writeOffs;
+
+             const totalCost = wastedTimeCost + lostRevenueCost + writeOffsCost + errorCost + clientLossCost + turnoverCost;
+
+             return { totalCost, wastedTimeCost, lostRevenueCost, writeOffsCost, errorCost, clientLossCost, turnoverCost };
+        }
+
+
+        // --- Main Function to Update UI ---
+        function calculateAndUpdateUI() {
+            // --- 1. Calculate Cost of Inaction & Optimized Costs ---
+            const currentHoursLost = Math.max(0, parseFloat(hoursLostInput.value) || 0);
+            const billingRate = Math.max(0, parseFloat(billingRateInput.value) || 0);
+            const numUsers = Math.max(0, parseFloat(numEmployeesInput.value) || 0); // Use numUsers consistently
+
+            const resultsCurrent = calculateSingleTotalCost(currentHoursLost);
+            // Optimized cost calculation uses the same function, which now includes the calculated lost revenue
+            const resultsOptimized = calculateSingleTotalCost(OPTIMIZED_HOURS_LOST);
+
+            // Update Cost of Inaction UI (including calculated lostRevenueCostResult)
+            wastedTimeCostResult.textContent = formatCurrency(resultsCurrent.wastedTimeCost);
+            lostRevenueCostResult.textContent = formatCurrency(resultsCurrent.lostRevenueCost); // Display calculated value
+            writeOffsCostResult.textContent = formatCurrency(resultsCurrent.writeOffsCost);
+            errorCostResult.textContent = formatCurrency(resultsCurrent.errorCost);
+            clientLossCostResult.textContent = formatCurrency(resultsCurrent.clientLossCost);
+            turnoverCostResult.textContent = formatCurrency(resultsCurrent.turnoverCost);
+            totalCostResult.textContent = formatCurrency(resultsCurrent.totalCost);
+            totalCostOptimized.textContent = formatCurrency(resultsOptimized.totalCost);
+
+            // --- 2. Calculate Detailed Savings & ROI ---
+            const karbonPricePerUser = Math.max(0, parseFloat(karbonPriceInput.value) || 0);
+
+            // Calculate individual savings components
+            const estSavingsWastedTime = Math.max(0, resultsCurrent.wastedTimeCost - resultsOptimized.wastedTimeCost);
+            const estSavingsErrors = resultsCurrent.errorCost * ERROR_REDUCTION_PERCENT;
+            const estSavingsClientLoss = resultsCurrent.clientLossCost * CLIENT_LOSS_REDUCTION_PERCENT;
+            const estSavingsTurnover = resultsCurrent.turnoverCost * TURNOVER_REDUCTION_PERCENT;
+            // Savings Revenue now only based on write-offs cost (as lostRevenueCost is calculated differently)
+            const estSavingsRevenue = resultsCurrent.writeOffsCost * REVENUE_REDUCTION_PERCENT;
+             // *** UPDATED CALCULATION for Additional Benefit ***
+            const estAdditionalBenefit = numUsers * ADDITIONAL_BENEFIT_BASE * ADDITIONAL_BENEFIT_FACTOR; // e.g., numUsers * 2000 * 0.5
+
+            // Update Total Potential Savings
+            // Note: Savings from Lost Revenue is implicitly zero now, as the base cost is calculated, not input/estimated as reducible in the same way
+            const estTotalPotentialSavings = estSavingsWastedTime + estSavingsErrors + estSavingsClientLoss + estSavingsTurnover + estSavingsRevenue + estAdditionalBenefit;
+
+            // Calculate Karbon cost and ROI metrics
+            const annualKarbonCost = numUsers * karbonPricePerUser * 12;
+            const netAnnualSavings = estTotalPotentialSavings - annualKarbonCost;
+            // *** UPDATED ROI CALCULATION: Using Total Savings / Cost ***
+            const simpleROIMultiple = annualKarbonCost > 0 ? (estTotalPotentialSavings / annualKarbonCost) : 0;
+
+            // --- 3. Calculate Potential Additional Revenue (Using 50% of saved time) ---
+            const weeklyHoursSavedPerEmployee = Math.max(0, currentHoursLost - OPTIMIZED_HOURS_LOST);
+            const potentialAddlRevenue = weeklyHoursSavedPerEmployee * REDIRECTED_TIME_FACTOR * numUsers * billingRate * WEEKS_PER_YEAR;
+
+
+            // --- 4. Update ROI UI ---
+            // Update Detailed Savings UI
+            savingsWastedTime.textContent = formatCurrency(estSavingsWastedTime);
+            savingsErrors.textContent = formatCurrency(estSavingsErrors);
+            savingsClientLoss.textContent = formatCurrency(estSavingsClientLoss);
+            savingsTurnover.textContent = formatCurrency(estSavingsTurnover);
+            savingsRevenue.textContent = formatCurrency(estSavingsRevenue); // Displays write-off reduction savings
+            additionalBenefit.textContent = formatCurrency(estAdditionalBenefit); // Displays updated calculation
+            totalPotentialSavings.textContent = formatCurrency(estTotalPotentialSavings); // Update total savings display
+            totalPotentialSavings_summary.textContent = formatCurrency(estTotalPotentialSavings); // Update summary display
+
+            // Update ROI Summary UI
+            annualKarbonCostResult.textContent = formatCurrency(annualKarbonCost);
+            netAnnualSavingsResult.textContent = formatCurrency(netAnnualSavings);
+            additionalRevenuePotential.textContent = formatCurrency(potentialAddlRevenue); // Update new element
+            // *** UPDATED ROI DISPLAY: Use formatMultiple ***
+            simpleRoiResult.textContent = formatMultiple(simpleROIMultiple);
+
+             // Add color coding for Net Savings and ROI
+             // UPDATED FONT SIZE for ROI Multiple: text-2xl
+            netAnnualSavingsResult.className = netAnnualSavings >= 0 ? 'text-2xl font-extrabold highlight-positive' : 'text-2xl font-extrabold highlight-negative';
+            additionalRevenuePotential.className = potentialAddlRevenue >= 0 ? 'text-2xl font-extrabold highlight-positive' : 'text-2xl font-extrabold highlight-negative';
+             // Color coding for ROI multiple (positive if >= 1.0x)
+             simpleRoiResult.className = simpleROIMultiple >= 1.0 ? 'text-2xl font-extrabold highlight-positive' : 'text-2xl font-extrabold highlight-negative'; // Changed from text-4xl
+
+
+            // --- 5. Show Results ---
+            resultsContainer.classList.remove('hidden');
+            contextSection.classList.remove('hidden');
+        }
+
+        // --- Event Listeners ---
+        calculateButton.addEventListener('click', calculateAndUpdateUI);
+
+    </script>
+
+</body>
+</html>
